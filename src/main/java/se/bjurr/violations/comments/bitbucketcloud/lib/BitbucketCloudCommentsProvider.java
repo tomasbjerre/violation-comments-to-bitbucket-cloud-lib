@@ -186,12 +186,11 @@ public class BitbucketCloudCommentsProvider implements CommentsProvider {
     final List<Diffstat> values = getDiffstat();
     return values.stream()
         .filter(this::isNotDeleted)
-        .map(
-            (it) -> {
-              final String filename = it.getNew().getPath();
-              final List<String> specifics = new ArrayList<>();
-              return new ChangedFile(filename, specifics);
-            })
+        .map(it -> {
+          final String filename = it.getNew().getPath();
+          final List<String> specifics = new ArrayList<>();
+          return new ChangedFile(filename, specifics);
+        })
         .collect(Collectors.toList());
   }
 
